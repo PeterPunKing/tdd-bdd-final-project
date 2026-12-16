@@ -205,13 +205,17 @@ class TestProductRoutes(TestCase):
 
     def test_delete_product(self):
         """It should Delete a Product"""
-        test_product = self._create_products(1)[0]
+        products = self._create_products(5)
+        product_count = len(self.client.get(BASE_URL).get_json())
+        test_product = products[0]
         response = self.client.delete(f"{BASE_URL}/{test_product.id}")
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
         self.assertEqual(len(response.data), 0)
         # make sure they are deleted
         response = self.client.get(f"{BASE_URL}/{test_product.id}")
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+        new_count = len(self.client.get(BASE_URL).get_json())
+        self.assertEqual(new_count, product_count - 1)
 
     def test_get_product_list(self):
         """It should Get a list of Products"""

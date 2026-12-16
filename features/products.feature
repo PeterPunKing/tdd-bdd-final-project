@@ -62,7 +62,7 @@ Scenario: Update a Product
     Then I should see the message "Success"
     And I should see "Hat" in the "Name" field
     And I should see "A red fedora" in the "Description" field
-    When I change "Description" to "A blue fedora"
+    When I change "Name" to "Fedora"
     And I press the "Update" button
     Then I should see the message "Success"
     When I copy the "Id" field
@@ -70,12 +70,12 @@ Scenario: Update a Product
     And I paste the "Id" field
     And I press the "Retrieve" button
     Then I should see the message "Success"
-    And I should see "A blue fedora" in the "Description" field
+    And I should see "Fedora" in the "Name" field
     When I press the "Clear" button
     And I press the "Search" button
     Then I should see the message "Success"
-    And I should see "A blue fedora" in the results
-    And I should not see "A red fedora" in the results
+    And I should see "Fedora" in the results
+    And I should not see "Hat" in the results
 
 Scenario: Delete a Product
     When I visit the "Home Page"
@@ -128,6 +128,8 @@ Scenario: Search by Name
     And I set the "Name" to "Hat"
     And I press the "Search" button
     Then I should see the message "Success"
+    And I should see "Hat" in the "Name" field
+    And I should see "A red fedora" in the "Description" field
     And I should see "Hat" in the results
     And I should not see "Shoes" in the results
     And I should not see "Big Mac" in the results
